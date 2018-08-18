@@ -104,3 +104,27 @@ $ curl -X DELETE http://theast-1.compute.amazonaws.com/talk/delete/before/3
 $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/talk
 [{"talkId":4,"senderId":"foo","roomId":10,"text":"hello python!","numRead":0,"createdAt":"2018-08-17T07:47:16.000+0000","updatedAt":"2018-01-01T00:00:00.000+0000"}]
 ```
+
+### POST `/talk/{senderId}/{roomId}/{text}`
+`{senderId}`から`{roomId}`に対して`{text}`の内容のトーク情報を登録する
+
+#### Request
+| Parameter | Type | Description |
+| -------- | -------- | -------- |
+| senderId | String | |
+| roomId | Long |
+| text | String |
+
+#### Response
+None
+
+```
+$ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/talk
+[{"talkId":4,"senderId":"foo","roomId":10,"text":"hello python!","numRead":0,"createdAt":"2018-08-17T07:47:16.000+0000","updatedAt":"2018-01-01T00:00:00.000+0000"}]
+
+$ curl -X POST http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/talk/create/hoge/10/hello%20kotlin!
+
+$ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/talk
+[{"talkId":4,"senderId":"foo","roomId":10,"text":"hello python!","numRead":0,"createdAt":"2018-08-17T07:47:16.000+0000","updatedAt":"2018-01-01T00:00:00.000+0000"},
+ {"talkId":5,"senderId":"hoge","roomId":10,"text":"hello kotlin!","numRead":0,"createdAt":"2018-08-18T08:41:21.000+0000","updatedAt":"2018-01-01T00:00:00.000+0000"}]
+```
