@@ -210,3 +210,26 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/use
  {"id":"109oicmls8cf","name":"foofoo","created_at":"2018-08-14T06:01:10.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"}]
 ```
 
+### サーバ構築
+```
+> CREATE DATABASE IF NOT EXISTS client_info DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+
+> USE client_info;
+> CREATE TABLE clients (
+    id varchar(255) COLLATE utf8mb4_bin NOT NULL,
+    name varchar(255) COLLATE utf8mb4_bin NOT NULL,
+    created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at timestamp NOT NULL DEFAULT '2018-01-01 00:00:00'
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
+
+> GRANT ALL PRIVILEGES ON client_info.* TO dbuser@'localhost' IDENTIFIED BY 'lineschool'; // 重要
+> COMMIT;
+```
+
+### メモ
+```
+> CREATE DATABASE IF NOT EXISTS client_info DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+```
+`client_info`という名前のデータベースが存在しなければ作成する．  
+デフォルトの文字コードを`utf8mb4`に指定する（日本語に対応）．  
+データベース照合順序を`utf8mb4_bin`に指定する．
