@@ -210,7 +210,7 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/use
  {"id":"109oicmls8cf","name":"foofoo","created_at":"2018-08-14T06:01:10.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"}]
 ```
 
-### サーバ構築
+## サーバ構築
 ```
 > CREATE DATABASE IF NOT EXISTS client_info DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
 
