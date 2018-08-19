@@ -9,8 +9,8 @@ data class Talk(
         var roomId: Long,
         var text: String,
         var numRead: Long,
-        @get:JsonProperty("createdAt") var createdAt: Timestamp,
-        @get:JsonProperty("updatedAt") var updatedAt: Timestamp
+        @get:JsonProperty("created_at") var createdAt: Timestamp,
+        @get:JsonProperty("updated_at") var updatedAt: Timestamp
 )
 ```
 
