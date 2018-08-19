@@ -6,8 +6,8 @@
 data class UserProfile(
         var id: String,
         var name: String,
-        @get:JsonProperty("createdAt") var createdAt: Timestamp,
-        @get:JsonProperty("updatedAt") var updatedAt: Timestamp
+        @get:JsonProperty("created_at") var createdAt: Timestamp,
+        @get:JsonProperty("updated_at") var updatedAt: Timestamp
 )
 ```
 - `updated_at`を`updatedAt`に変更（2018/08/18）
