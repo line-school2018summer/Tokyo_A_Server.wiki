@@ -134,13 +134,13 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/tal
 
 > USE talk_info;
 > create table talks (
-    talkId bigint(13) NOT NULL,
-    senderId varchar(255) COLLATE utf8mb4_bin NOT NULL,
-    roomId bigint(13) NOT NULL,
+    talk_id bigint(13) NOT NULL,
+    sender_id varchar(255) COLLATE utf8mb4_bin NOT NULL,
+    room_id bigint(13) NOT NULL,
     text varchar(255) COLLATE utf8mb4_bin NOT NULL,
-    numRead bigint(13) NOT NULL DEFAULT 0,
-    createdAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updatedAt timestamp NOT NULL DEFAULT '2018-01-01 00:00:00'
+    num_read bigint(13) NOT NULL DEFAULT 0,
+    created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at timestamp NOT NULL DEFAULT '2018-01-01 00:00:00'
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 > ALTER TABLE talk_info.talks ADD PRIMARY KEY (talk_id);
@@ -150,3 +150,4 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/tal
 > COMMIT;
 ```
 - data classの命名変更に伴い，データベース側の命名も変更（2018/08/19）
+- dbでの変数名にはcamel caseは使わないとのこと([参照](https://qiita.com/genzouw/items/35022fa96c120e67c637))なので，snake caseに変更（2018/08/19）
