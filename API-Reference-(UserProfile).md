@@ -218,14 +218,15 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/use
 > CREATE TABLE clients (
     id varchar(255) COLLATE utf8mb4_bin NOT NULL,
     name varchar(255) COLLATE utf8mb4_bin NOT NULL,
-    createdAt timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updatedAt timestamp NOT NULL DEFAULT '2018-01-01 00:00:00'
+    created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at timestamp NOT NULL DEFAULT '2018-01-01 00:00:00'
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 > GRANT ALL PRIVILEGES ON client_info.* TO dbuser@'localhost' IDENTIFIED BY 'lineschool'; // 重要
 > COMMIT;
 ```
 - data classの命名変更に伴い，データベース側の命名も変更（2018/08/19)
+- dbでの変数名にはcamel caseは使わないとのこと(参照)なので，snake caseに変更(元通り)（2018/08/19）
 
 ### メモ
 ```
