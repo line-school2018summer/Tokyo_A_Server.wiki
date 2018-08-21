@@ -6,7 +6,7 @@
 > CREATE TABLE media_info.images (
     id bigint(13) NOT NULL,
     file_name varchar(255) COLLATE utf8mb4_bin NOT NULL,
-    path_to_file varchar(255) COLLATE utf8mb4_bin NOT NULL,
+    path_to_file varchar(255) COLLATE utf8mb4_bin NOT NULL
   ) ENGINE = InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
 > ALTER TABLE media_info.images ADD PRIMARY KEY (id);
