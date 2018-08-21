@@ -34,7 +34,11 @@ All friend data
 
 #### テスト例
 ```
-empty
+$ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/friend
+[{"userId":"testA","friendId":"testB","roomId":100,"created_at":"2018-08-21T12:38:24.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testA","friendId":"testC","roomId":200,"created_at":"2018-08-21T12:39:11.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testB","friendId":"testC","roomId":300,"created_at":"2018-08-21T12:39:19.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testD","friendId":"testA","roomId":400,"created_at":"2018-08-21T12:55:01.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"}]
 ```
 
 ### GET `/friend/{userId}`
@@ -55,8 +59,11 @@ All friend data for `{userId}`
 | updatedAt | Date | |
 
 #### テスト例
+GET `/friend`のテスト例から
 ```
-empty
+$ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/friend/testA
+[{"userId":"testA","friendId":"testB","roomId":100,"created_at":"2018-08-21T12:38:24.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testA","friendId":"testC","roomId":200,"created_at":"2018-08-21T12:39:11.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"}]
 ```
 
 ### DELETE `/friend/delete/{userId}/{friendId}`
@@ -71,8 +78,14 @@ empty
 #### Response
 None
 
+#### テスト例
+GET `/friend`のテスト例から
 ```
-empty
+$ curl -X DELETE http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/friend/delete/testD/testA
+$ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/friend
+[{"userId":"testA","friendId":"testB","roomId":100,"created_at":"2018-08-21T12:38:24.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testA","friendId":"testC","roomId":200,"created_at":"2018-08-21T12:39:11.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testB","friendId":"testC","roomId":300,"created_at":"2018-08-21T12:39:19.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"}]
 ```
 
 ### POST `/friend/{userId}/{friendId}/{roomId}`
@@ -88,8 +101,15 @@ empty
 #### Response
 None
 
+#### テスト例
+DELETE `/friend/delete/{userId}/{friendId}`のテスト例から
 ```
-empty
+$ curl -X POST http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/friend/add/testE/testB/500
+$ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/friend
+[{"userId":"testA","friendId":"testB","roomId":100,"created_at":"2018-08-21T12:38:24.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testA","friendId":"testC","roomId":200,"created_at":"2018-08-21T12:39:11.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testB","friendId":"testC","roomId":300,"created_at":"2018-08-21T12:39:19.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"},
+{"userId":"testE","friendId":"testB","roomId":500,"created_at":"2018-08-21T13:13:33.000+0000","updated_at":"2018-01-01T00:00:00.000+0000"}]
 ```
 ## サーバ構築
 ```
