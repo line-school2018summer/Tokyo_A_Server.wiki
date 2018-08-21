@@ -69,15 +69,7 @@ empty
 | friendId | String | |
 
 #### Response
-Deleted friend list
-
-| Parameter | Type | Description |
-| -------- | -------- | -------- |
-| userId | String | |
-| friendId | String | |
-| RoomId | Long | |
-| createdAt | Date | |
-| updatedAt | Date | |
+None
 
 ```
 empty
