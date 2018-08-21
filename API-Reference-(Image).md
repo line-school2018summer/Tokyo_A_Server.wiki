@@ -11,6 +11,9 @@
 
 > ALTER TABLE media_info.images ADD PRIMARY KEY (id);
 > ALTER TABLE media_info.images MODIFY id bigint(13) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=0;
+
+> GRANT ALL PRIVILEGES ON media_info.* TO dbuser@'localhost' IDENTIFIED BY 'lineschool'; // 重要
+> COMMIT;
 ```
 - `raw_data`を`path_to_file`に変更し，画像をテーブルに置くのではなく，画像としてサーバに保存することにする（2018/08/21）
 - `fileName`の代わりに`uid`を追加．ユーザidで画像と紐付けることにする（2018/08/21）
