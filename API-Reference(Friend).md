@@ -98,7 +98,6 @@ DELETE `/friend/delete/{userId}/{friendId}`のテスト例から
 > create table friends (
     user_id varchar(255) COLLATE utf8mb4_bin NOT NULL,
     friend_id varchar(255) COLLATE utf8mb4_bin NOT NULL,
-    room_id bigint(13) NOT NULL,
     created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     updated_at timestamp NOT NULL DEFAULT '2018-01-01 00:00:00'
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
