@@ -5,7 +5,7 @@
 > USE media_info;
 > CREATE TABLE media_info.images (
     id bigint(13) NOT NULL,
-    file_name varchar(255) COLLATE utf8mb4_bin NOT NULL,
+    uid varchar(255) COLLATE utf8mb4_bin NOT NULL,
     path_to_file varchar(255) COLLATE utf8mb4_bin NOT NULL
   ) ENGINE = InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;
 
@@ -13,3 +13,4 @@
 > ALTER TABLE media_info.images MODIFY id bigint(13) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=0;
 ```
 - `raw_data`を`path_to_file`に変更し，画像をテーブルに置くのではなく，画像としてサーバに保存することにする（2018/08/21）
+- `fileName`の代わりに`uid`を追加．ユーザidで画像と紐付けることにする（2018/08/21）
