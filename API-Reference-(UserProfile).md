@@ -226,7 +226,7 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/use
 > COMMIT;
 ```
 - data classの命名変更に伴い，データベース側の命名も変更（2018/08/19)
-- dbでの変数名にはcamel caseは使わないとのこと(参照)なので，snake caseに変更(元通り)（2018/08/19）
+- dbでの変数名にはcamel caseは使わないとのこと([参照](https://qiita.com/genzouw/items/35022fa96c120e67c637))なので，snake caseに変更(元通り)（2018/08/19）
 
 ### メモ
 ```
