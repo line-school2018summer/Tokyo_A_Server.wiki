@@ -3,7 +3,7 @@
 
 > USE room_info;
 > CREATE TABLE rooms (
-    id varchar(255) COLLATE utf8mb4_bin NOT NULL,
+    room_id varchar(255) COLLATE utf8mb4_bin NOT NULL,
     uid varchar(255) COLLATE utf8mb4_bin NOT NULL,
     created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     updated_at timestamp NOT NULL DEFAULT '2018-01-01 00:00:00'
