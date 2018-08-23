@@ -9,7 +9,7 @@ data class ImageUrl(
 ) 
 ```
 - サーバの`/home/ec2-user/images/{path_to_file}`にJPEG画像を置く	
-- ファイル名は作成日時に由来した名前（もしかしたらかぶる可能性がある？？）
+- ファイル名はユーザIDと作成日時に由来した名前
 
 ## APIリファレンス（2018.8.23現在）
 
@@ -90,7 +90,7 @@ None
 ```
 
 ### POST `/talk/create/{id}`
-ユーザIDが`{id}`のユーザの画像URLを登録する（URLはその作成日時に由来して自動的に割り振られる）
+ユーザIDが`{id}`のユーザの画像URLを登録する（URLはユーザIDと作成日時に由来して自動的に割り振られる）
 
 #### Request
 | Parameter | Type | Description |
@@ -105,7 +105,7 @@ None
 ```
 
 ### PUT `/talk/modify/{id}`
-ユーザIDが`{id}`のユーザの画像URLを変更する（URLはその作成日時に由来して更新される）
+ユーザIDが`{id}`のユーザの画像URLを変更する（URLはユーザIDと作成日時に由来して更新される）
 
 #### Request
 | Parameter | Type | Description |
