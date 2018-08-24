@@ -9,7 +9,7 @@ Welcome to the Tokyo_A_Server wiki!
 https://docs.google.com/document/d/1qNGnhNMBe3uRl7y1zRI8h1Rd1NMq2WVPlHOAHi6EU_c/edit?usp=sharing
 
 ## 8/17~8/23の課題
-- [ ] UIのモック（陳）
+- [ ] UIのモック（陳）-> 手書きのラフデザインは作成した
 - [x] 友達管理機能の構築（笠原）
   - [x] データベース設計
   - [x] 保存取得
