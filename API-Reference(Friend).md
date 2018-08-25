@@ -73,7 +73,7 @@ GET `/friend`のテスト例から
 
 ```
 
-### POST `/friend/{userId}/{friendId}/{roomId}`
+### POST `/friend/{userId}/{friendId}`
 `{userId}`と`{friendId}`を相互フレンド登録する
 
 #### Request
