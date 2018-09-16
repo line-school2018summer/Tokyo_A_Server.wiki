@@ -6,7 +6,7 @@
 data class Talk(
         @get:JsonProperty("talk_id") var talkId: Long,
         @get:JsonProperty("sender_id") var senderId: String,
-        @get:JsonProperty("room_id") var roomId: Long,
+        @get:JsonProperty("room_id") var roomId: String,
         var text: String,
         @get:JsonProperty("num_read") var numRead: Long,
         @get:JsonProperty("created_at") var createdAt: Timestamp,
@@ -30,7 +30,7 @@ All talk data
 | -------- | -------- | -------- |
 | talkId | Long | |
 | senderId | String | |
-| roomId | Long | |
+| roomId | String | |
 | createdAt | Date | |
 | updatedAt | Date | |
 
@@ -49,7 +49,7 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/tal
 #### Request
 | Parameter | Type | Description |
 | -------- | -------- | -------- |
-| roomId | Long | |
+| roomId | String | |
 | sinceTalkId | Long | |
 
 #### Response
@@ -59,7 +59,7 @@ All talk data after `{sinceTalkId}` sent to `{roomId}`
 | -------- | -------- | -------- |
 | talkId | Long | |
 | senderId | String | |
-| RoomId | Long | |
+| roomId | String | |
 | createdAt | Date | |
 | updatedAt | Date | |
 
@@ -91,7 +91,7 @@ Deleted Talk List
 | -------- | -------- | -------- |
 | talkId | Long | |
 | senderId | String | |
-| RoomId | Long | |
+| roomId | String | |
 | createdAt | Date | |
 | updatedAt | Date | |
 
@@ -112,7 +112,7 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/tal
 | Parameter | Type | Description |
 | -------- | -------- | -------- |
 | senderId | String | |
-| roomId | Long |
+| roomId | String |
 | text | String |
 
 #### Response
@@ -136,7 +136,7 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/tal
 > create table talks (
     talk_id bigint(13) NOT NULL,
     sender_id varchar(255) COLLATE utf8mb4_bin NOT NULL,
-    room_id bigint(13) NOT NULL,
+    room_id varchar(255) COLLATE utf8mb4_bin NOT NULL,
     text varchar(255) COLLATE utf8mb4_bin NOT NULL,
     num_read bigint(13) NOT NULL DEFAULT 0,
     created_at timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -151,3 +151,4 @@ $ curl -X GET http://ec2-52-197-250-179.ap-northeast-1.compute.amazonaws.com/tal
 ```
 - data classの命名変更に伴い，データベース側の命名も変更（2018/08/19）
 - dbでの変数名にはcamel caseは使わないとのこと([参照](https://qiita.com/genzouw/items/35022fa96c120e67c637))なので，snake caseに変更（2018/08/19）
+- roomIdの型をLongからStringに変更（2018/09/16）
